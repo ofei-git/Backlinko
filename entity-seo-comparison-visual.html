@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entity SEO Comparison Visual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #453475 0%, #3D2E68 100%);
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .comparison-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .section {
+            padding: 40px;
+        }
+
+        .section-left {
+            background: #f8f9fa;
+            border-right: 2px solid #e9ecef;
+        }
+
+        .section-right {
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .section-left .section-title {
+            color: #5B9FDB;
+        }
+
+        .section-right .section-title {
+            color: #5EC269;
+        }
+
+        /* Google Search Styling */
+        .google-search-box {
+            background: white;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            padding: 12px 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-icon {
+            color: #9aa0a6;
+            font-size: 18px;
+        }
+
+        .search-query {
+            color: #202124;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        .google-result {
+            margin-bottom: 24px;
+        }
+
+        .result-url {
+            color: #202124;
+            font-size: 14px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-title {
+            color: #1a0dab;
+            font-size: 20px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .result-title:hover {
+            text-decoration: underline;
+        }
+
+        .result-snippet {
+            color: #4d5156;
+            font-size: 14px;
+            line-height: 1.58;
+        }
+
+        /* ChatGPT Styling */
+        .chatgpt-prompt {
+            background: #f7f7f8;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .chat-icon {
+            width: 30px;
+            height: 30px;
+            background: #453475;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .prompt-text {
+            color: #202124;
+            font-size: 15px;
+            padding-top: 4px;
+        }
+
+        .chatgpt-response {
+            color: #2d2d2d;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .chatgpt-response p {
+            margin-bottom: 16px;
+        }
+
+        .chatgpt-response strong {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .platform-table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: #f9fafb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .platform-table th {
+            background: #f3f4f6;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #1f2937;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .platform-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #4b5563;
+        }
+
+        .platform-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .recommendation {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .recommendation-icon {
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .recommendation strong {
+            color: #92400e;
+        }
+
+        .section-list {
+            margin: 16px 0;
+            padding-left: 24px;
+        }
+
+        .section-list li {
+            margin-bottom: 12px;
+            color: #2d2d2d;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1200px) {
+            .comparison-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .section-left {
+                border-right: none;
+                border-bottom: 2px solid #e9ecef;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="comparison-wrapper">
+            <!-- Left Side: Traditional Google Results -->
+            <div class="section section-left">
+                <div class="section-header">
+                    <h2 class="section-title">Traditional Google Results</h2>
+                </div>
+
+                <div class="google-search-box">
+                    <span class="search-icon">🔍</span>
+                    <span class="search-query">best way to manage email marketing campaigns for shopify</span>
+                </div>
+
+                <div class="google-result">
+                    <div class="result-url">
+                        shopify.com › blog › email-marketing-apps
+                    </div>
+                    <h3 class="result-title">15 Best Email Marketing Apps for Shopify (2024)</h3>
+                    <p class="result-snippet">Compare the top email marketing apps for Shopify stores. Features, pricing, and integrations for growing your ecommerce business...</p>
+                </div>
+
+                <div class="google-result">
+                    <div class="result-url">
+                        ecommercefuel.com › klaviyo-vs-mailchimp
+                    </div>
+                    <h3 class="result-title">Klaviyo vs Mailchimp: Email Marketing for Shopify</h3>
+                    <p class="result-snippet">Detailed comparison of Klaviyo and Mailchimp for Shopify stores. Pricing, features, automation capabilities, and ease of use...</p>
+                </div>
+
+                <div class="google-result">
+                    <div class="result-url">
+                        neilpatel.com › blog › email-marketing-tools
+                    </div>
+                    <h3 class="result-title">Top 10 Email Marketing Tools for Ecommerce in 2024</h3>
+                    <p class="result-snippet">Discover the best email marketing platforms for ecommerce businesses. Reviews, comparisons, and recommendations from industry experts...</p>
+                </div>
+
+                <div class="google-result">
+                    <div class="result-url">
+                        reviews.com › omnisend-review
+                    </div>
+                    <h3 class="result-title">Omnisend Review: Email Marketing for Shopify Stores</h3>
+                    <p class="result-snippet">In-depth review of Omnisend's email marketing platform. Features, pricing, pros and cons for Shopify store owners...</p>
+                </div>
+            </div>
+
+            <!-- Right Side: ChatGPT Response -->
+            <div class="section section-right">
+                <div class="section-header">
+                    <h2 class="section-title">ChatGPT Response</h2>
+                </div>
+
+                <div class="chatgpt-prompt">
+                    <div class="chat-icon">💬</div>
+                    <div class="prompt-text">What's the best way to manage email marketing campaigns for Shopify?</div>
+                </div>
+
+                <div class="chatgpt-response">
+                    <p>Great question — managing <strong>email marketing campaigns for Shopify</strong> effectively means combining good tools, automation, segmentation, and consistent testing. Let's break it down into a practical, results-oriented system 👇</p>
+
+                    <h3 style="font-size: 16px; font-weight: 600; margin: 24px 0 12px; color: #1a1a1a;">📧 1. Choose the Right Email Marketing Platform</h3>
+                    <p>Shopify integrates seamlessly with many email tools. The top choices (as of 2025) are:</p>
+
+                    <table class="platform-table">
+                        <thead>
+                            <tr>
+                                <th>Platform</th>
+                                <th>Strengths</th>
+                                <th>Best for</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Klaviyo</strong></td>
+                                <td>Deep integration, excellent automation & segmentation</td>
+                                <td>Growing brands ($10k/mo revenue)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Shopify Email</strong></td>
+                                <td>Simple, built-in, affordable</td>
+                                <td>Small stores or beginners</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Omnisend</strong></td>
+                                <td>Multi-channel (email + SMS + push), good automation</td>
+                                <td>E-commerce brands scaling</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Privy</strong></td>
+                                <td>Pop-ups + abandoned cart emails</td>
+                                <td>Lead capture & basic campaigns</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mailchimp</strong></td>
+                                <td>Strong templates, analytics</td>
+                                <td>Brands already using Mailchimp ecosystem</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="recommendation">
+                        <span class="recommendation-icon">💡</span>
+                        <strong>Recommendation:</strong> If your store is scaling, <strong>Klaviyo is the gold standard</strong> for Shopify.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
